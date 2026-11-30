@@ -245,10 +245,17 @@ async function loadMovies() {
 }
 
 
+
 // Добавление фильма — POST
+const addButton = movieForm.querySelector(
+    'button[type="submit"]'
+);
+
 movieForm.addEventListener("submit", async (event) => {
 
     event.preventDefault();
+
+    if (addButton.disabled) return;
 
     const movie = {
 
@@ -265,6 +272,11 @@ movieForm.addEventListener("submit", async (event) => {
         watched: document.querySelector("#watched").checked
 
     };
+
+    const originalText = addButton.textContent;
+
+    addButton.disabled = true;
+    addButton.textContent = "Добавление...";
 
     try {
 
@@ -286,9 +298,15 @@ movieForm.addEventListener("submit", async (event) => {
 
         showStatus(error.message, true);
 
+    } finally {
+
+        addButton.disabled = false;
+        addButton.textContent = originalText;
+
     }
 
 });
+
 
 
 // Открытие окна редактирования
@@ -571,6 +589,12 @@ movieList.addEventListener("click", async (event) => {
 
     button.disabled = true;
 
+    const originalText = button.textContent;
+
+    if (action === "toggle-watched") {
+        button.textContent = "Обновление...";
+    }
+
     try {
 
         if (action === "edit") {
@@ -602,9 +626,13 @@ movieList.addEventListener("click", async (event) => {
 
     } finally {
 
-        button.disabled = false;
+    button.disabled = false;
 
+    if (button.isConnected) {
+        button.textContent = originalText;
     }
+
+}
 
 });
 

@@ -72,7 +72,7 @@ class MovieCreate(BaseModel):
         allow_inf_nan=False
     )
 
-    watched: bool
+    watched: bool = False
 
     @field_validator("title", mode="before")
     @classmethod
