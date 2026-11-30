@@ -190,11 +190,6 @@ button:hover {
     gap: 8px;
 }
 
-.movie-id {
-    color: #8e96a8;
-    font-size: 12px;
-}
-
 .movie-status {
     font-size: 11px;
     padding: 5px 8px;
@@ -224,7 +219,226 @@ button:hover {
     font-size: 12px;
 }
 
+/* Кнопки управления фильмами */
+
+.movie-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-top: 18px;
+}
+
+.movie-actions button {
+    flex: 0 0 auto;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+
+    background: #252c3a;
+    border: 1px solid #3a4355;
+    color: #c5cada;
+
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.movie-actions button:hover {
+    background: #343e51;
+    border-color: #59657a;
+    color: #ffffff;
+}
+
+.movie-actions button:active:not(:disabled) {
+    background: #414b60;
+}
+
+.movie-actions button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Модальные окна */
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(5, 8, 14, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+.modal-dialog {
+    position: relative;
+    z-index: 1;
+
+    width: min(460px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+
+    background: #191e29;
+    border: 1px solid #343b4a;
+    border-radius: 15px;
+
+    padding: 28px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.modal-dialog h2 {
+    font-size: 21px;
+    margin-bottom: 10px;
+    padding-right: 25px;
+}
+
+.modal-description {
+    color: #9299aa;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 15px;
+
+    width: 30px;
+    height: 30px;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    border: none;
+
+    color: #9299aa;
+    font-size: 25px;
+    font-weight: normal;
+
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background: #252c3a;
+    color: white;
+}
+
+/* Форма редактирования */
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-form > label:not(.checkbox-label) {
+    color: #c5cada;
+    font-size: 13px;
+}
+
+.modal-form input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 12px;
+
+    background: #10131a;
+    border: 1px solid #343b4a;
+    border-radius: 7px;
+
+    color: white;
+    outline: none;
+
+    font-size: 14px;
+}
+
+.modal-form input:focus {
+    border-color: #8293ff;
+}
+
+.modal-form .checkbox-label {
+    color: #c5cada;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+/* Кнопки модального окна */
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-top: 12px;
+}
+
+.modal-actions button {
+    padding: 10px 15px;
+
+    background: #252c3a;
+    border: 1px solid #3a4355;
+    border-radius: 7px;
+
+    color: #c5cada;
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.modal-actions button:hover {
+    background: #343e51;
+    border-color: #59657a;
+    color: white;
+}
+
+.modal-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.modal-error {
+    color: #ff8585;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.delete-dialog {
+    width: min(400px, 100%);
+}
+
+/* Блокировка прокрутки при открытом окне */
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Адаптивность */
+
 @media (max-width: 750px) {
+
     .layout {
         grid-template-columns: 1fr;
     }
@@ -239,5 +453,17 @@ button:hover {
 
     .header-label {
         display: none;
+    }
+
+    .modal-dialog {
+        padding: 23px;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-actions button {
+        width: 100%;
     }
 }
