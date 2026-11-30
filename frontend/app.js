@@ -591,6 +591,10 @@ movieList.addEventListener("click", async (event) => {
 
     const originalText = button.textContent;
 
+    if (action === "edit") {
+        button.textContent = "Загрузка...";
+    }
+
     if (action === "toggle-watched") {
         button.textContent = "Обновление...";
     }
