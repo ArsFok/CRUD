@@ -79,20 +79,27 @@ async function apiRequest(url, method = "GET", body = null) {
 
     if (!response.ok) {
 
-        let message = data?.detail ?? data?.error;
+        let message;
 
-        if (Array.isArray(message)) {
+        if (Array.isArray(data?.details)) {
 
-            message = message
+            message = data.details.join("; ");
+
+        } else if (Array.isArray(data?.detail)) {
+
+            message = data.detail
                 .map(error => error.msg || error)
-                .join(", ");
+                .join("; ");
+
+        } else {
+
+            message = data?.detail ?? data?.error;
 
         }
 
         throw new Error(
             message || `Ошибка HTTP: ${response.status}`
         );
-
     }
 
     return data;
